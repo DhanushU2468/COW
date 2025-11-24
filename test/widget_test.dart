@@ -13,8 +13,9 @@ void main() {
   testWidgets('App loads correctly', (WidgetTester tester) async {
     // Build our app and trigger a frame.
     await tester.pumpWidget(const ProviderScope(child: CowCareApp()));
+    await tester.pump();
 
-    // Verify that the welcome text is displayed.
-    expect(find.text('Welcome to CowCare!'), findsOneWidget);
+    // Verify that the login screen is displayed.
+    expect(find.text('CowCare Login'), findsOneWidget);
   });
 }

@@ -1,0 +1,5 @@
+Placeholder for cow image asset.
+
+In a real app, replace this with an actual image file (e.g., cow_placeholder.png or cow_placeholder.jpg).
+
+This file serves as a placeholder to demonstrate the asset structure.

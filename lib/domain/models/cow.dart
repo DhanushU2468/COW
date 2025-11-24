@@ -8,6 +8,7 @@ class Cow {
   final DateTime lastSeen;
   final Vitals? lastVitals;
   final Location? location;
+  final List<HardwareComponent> hardwareComponents;
 
   Cow({
     required this.id,
@@ -19,6 +20,7 @@ class Cow {
     required this.lastSeen,
     this.lastVitals,
     this.location,
+    this.hardwareComponents = const [],
   });
 
   factory Cow.fromJson(Map<String, dynamic> json) {
@@ -32,6 +34,9 @@ class Cow {
       lastSeen: DateTime.parse(json['lastSeen']),
       lastVitals: json['lastVitals'] != null ? Vitals.fromJson(json['lastVitals']) : null,
       location: json['location'] != null ? Location.fromJson(json['location']) : null,
+      hardwareComponents: json['hardwareComponents'] != null
+          ? (json['hardwareComponents'] as List).map((e) => HardwareComponent.fromJson(e)).toList()
+          : [],
     );
   }
 
@@ -46,6 +51,7 @@ class Cow {
       'lastSeen': lastSeen.toIso8601String(),
       'lastVitals': lastVitals?.toJson(),
       'location': location?.toJson(),
+      'hardwareComponents': hardwareComponents.map((e) => e.toJson()).toList(),
     };
   }
 }
@@ -102,6 +108,38 @@ class Location {
     return {
       'lat': lat,
       'lon': lon,
+    };
+  }
+}
+
+class HardwareComponent {
+  final String id;
+  final String type; // e.g., 'thermometer', 'heart_rate_monitor'
+  final String status; // e.g., 'connected', 'disconnected'
+  final String? lastReading; // e.g., '38.5°C', '72 bpm'
+
+  HardwareComponent({
+    required this.id,
+    required this.type,
+    required this.status,
+    this.lastReading,
+  });
+
+  factory HardwareComponent.fromJson(Map<String, dynamic> json) {
+    return HardwareComponent(
+      id: json['id'],
+      type: json['type'],
+      status: json['status'],
+      lastReading: json['lastReading'],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'type': type,
+      'status': status,
+      'lastReading': lastReading,
     };
   }
 }

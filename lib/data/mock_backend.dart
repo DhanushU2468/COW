@@ -84,5 +84,9 @@ class MockBackend {
     alert.acknowledged = true;
   }
 
+  Future<void> addCow(Cow cow) async {
+    _cows.add(cow);
+  }
+
   // Add more mock API methods as needed
 }
